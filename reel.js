@@ -1,11 +1,12 @@
 
 const modal=$('dialog'),frames=all('#screen article'),tl=gsap.timeline({paused:true,});
+// Start each wipe just before its spoken phrase.
+const cues=[0,3.26,4.88,6.49,8.76,12.88,15.22,19.6];
 frames.forEach((frame,i)=>{
-if(i)frame.querySelector('img').src=i===4?$('header img').src:slides[i-1];
-const t=i*4;
-if(i)tl.fromTo(frame,{clipPath:'polygon(115% 0,115% 0,100% 100%,100% 100%)'},{clipPath:'polygon(0% 0,115% 0,100% 100%,-15% 100%)',duration:motion?.65:.01,ease:'power3.inOut'},t);
-tl.fromTo(frame.querySelector('img'),{scale:motion&&i<4?1.12:1},{scale:1,duration:4,ease:'none'},t)
-.fromTo(frame.querySelector('h2'),{opacity:0,y:motion?30:0},{opacity:1,y:0,duration:.55},t+.36)
+const t=cues[i];
+if(i)tl.fromTo(frame,{clipPath:'polygon(115% 0,115% 0,100% 100%,100% 100%)'},{clipPath:'polygon(0% 0,115% 0,100% 100%,-15% 100%)',duration:motion?.4:.01,ease:'power3.inOut'},t);
+tl.fromTo(frame.querySelector('img'),{scale:motion&&i<frames.length-1?1.12:1},{scale:1,duration:cues[i+1]-t,ease:'none'},t)
+.fromTo(frame.querySelector('h2'),{opacity:0,y:motion?30:0},{opacity:1,y:0,duration:motion?.32:.01},t+.15)
 });
 
 const narration=$('#floating audio'), grip=$('#move'), pauseButton=$('#pause');
@@ -19,7 +20,7 @@ function run(){
 }
 narration.onplay=()=>{pauseButton.textContent='Pause';cancelAnimationFrame(raf);tick()};
 narration.onpause=()=>{cancelAnimationFrame(raf);pauseButton.textContent=narration.ended?'Play again':'Resume'};
-narration.onended=()=>{tl.time(20);pauseButton.textContent='Play again'};
+narration.onended=()=>{tl.progress(1);pauseButton.textContent='Play again'};
 function replay(){narration.currentTime=0;tl.time(0);run()}
 function place(x,y){
  modal.style.left=Math.max(6,Math.min(innerWidth-modal.offsetWidth-6,x))+'px';
