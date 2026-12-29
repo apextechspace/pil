@@ -26,3 +26,24 @@ scrollTo(0,0);if(motion)gsap.fromTo(id==='advia'?'.product':id==='home'?'#home>d
 }
 onhashchange=route;route();
 const form=$('form');form.onsubmit=async e=>{e.preventDefault();let body=Array.from(new FormData(form),([k,v])=>k+': '+v).join('\n');if(e.submitter.id==='copy'){try{await navigator.clipboard.writeText(body);$('#status').textContent='Brief copied.'}catch{$('#manual').hidden=false;$('#manual').value=body;$('#manual').select();$('#status').textContent='Copy the selected text below.'}}else{location.href='mailto:hello@poweradinternational.com?subject=Outdoor%20campaign%20brief&body='+encodeURIComponent(body);$('#status').textContent='Send the draft in your email app, or copy your brief and email it to hello@poweradinternational.com.'}};
+
+;(()=>{
+const tour=document.querySelector('.tour'), v=tour.querySelector('video'), btn=tour.querySelector('.toggleTour');
+let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData, visible=false;
+v.muted=true;
+function start(){v.play().catch(()=>{btn.textContent='Play tour'})}
+function syncTour(){if(document.fullscreenElement===v||v.webkitDisplayingFullscreen)return;
+if(visible&&!stopped&&!document.hidden)start();else v.pause()}
+new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.35;syncTour()},{threshold:[0,.35]}).observe(tour);
+document.addEventListener('visibilitychange',syncTour);
+v.onplaying=()=>btn.textContent='Pause tour';
+v.onpause=()=>btn.textContent='Play tour';
+btn.onclick=()=>{stopped=!v.paused;if(stopped)v.pause();else start()};
+tour.querySelector('.expandTour').onclick=async()=>{
+v.controls=true;
+try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else throw Error()}
+catch{window.open(v.src,'_blank','noopener')}
+};
+function exitFull(){if(!document.fullscreenElement){v.controls=false;stopped=v.paused;syncTour()}}
+document.addEventListener('fullscreenchange',exitFull);v.addEventListener('webkitendfullscreen',exitFull);
+})();

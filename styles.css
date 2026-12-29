@@ -208,3 +208,14 @@ header img{width:132px}
 .product{gap:35px}
 }
 
+
+.tour{min-width:0;position:relative;padding:6% 0 0}
+.device{width:91%;margin:auto;position:relative;border-radius:4% 4% 0 0 / 6% 6% 0 0;background:#101019;border:2px solid #696979;padding:2.6% 1.2% 2%;box-shadow:0 15px 25px #19143126}
+.device:before{content:"";position:absolute;top:1.6%;left:50%;width:4px;height:4px;background:#47506b;border-radius:100%}
+.device:after{content:"";position:absolute;left:-5.5%;width:111%;bottom:-3.5%;height:4%;background:linear-gradient(90deg,#858898,#eceef6 5%,#9c9dac 39%,#686a78 40% 60%,#bdbec7 61%,#eeeefa 95%,#747888);border-radius:2px 2px 14px 14px;box-shadow:0 5px 7px #15163830}
+.tour video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#141137}
+.tourbar{display:flex;align-items:center;justify-content:space-between;margin-top:6%;gap:4px;font-size:12px;flex-wrap:wrap}
+.tourbar button{font:700 13px M,Arial;background:transparent;color:inherit;padding:12px 0;border-bottom:2px solid #f5821f}
+.tourbar button:hover{color:#bc4a00}
+.tour video:fullscreen{height:100%;background:black}
+@media(max-width:440px){.tourbar span{font-size:10px}.tourbar button{font-size:11px}}
