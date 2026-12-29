@@ -219,3 +219,15 @@ header img{width:132px}
 .tourbar button:hover{color:#bc4a00}
 .tour video:fullscreen{height:100%;background:black}
 @media(max-width:440px){.tourbar span{font-size:10px}.tourbar button{font-size:11px}}
+
+#floating{position:fixed;inset:auto 16px 16px auto;margin:0;z-index:1000;width:min(400px,calc(100vw - 24px),calc((100dvh - 110px)*1.77));border-radius:14px;box-shadow:0 16px 70px #06051a66,0 0 0 1px #fff4;overflow:hidden}
+#floating.large{width:min(900px,calc(100vw - 24px),calc((100dvh - 110px)*1.77))}
+.grip,#floating #controls{display:flex;align-items:center;background:#181442;padding:0 6px}
+#floating button{font:700 12px M,Arial;color:white;background:transparent;min-height:44px;padding:0 9px}
+#floating button:hover{color:#ff9734}
+#floating #move{touch-action:none;cursor:grab;flex:1;text-align:left;user-select:none}
+#floating #exit{font:24px Arial;width:44px}
+#floating #pause{color:#ff9b45}
+#floating small{font-size:2.5cqw}
+#floating #screen small:before{height:2.3cqw;width:1.1cqw}
+@media(max-width:460px){#floating:not(.large){width:min(82vw,320px)}#floating button{font-size:11px;padding:0 5px}}

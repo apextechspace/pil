@@ -4,7 +4,7 @@
 <body>
 <header><a href="#home"><img src="assets/powerad.png" alt="PowerAD International"></a><button id=menu aria-expanded=false aria-label="Toggle menu">☰</button><nav><a href="#about">About</a><a href="#platforms">Outdoor media</a><a href="#advia">AdVia</a><a href="#services">Services</a><a href="#work">Our work</a><a class=cta href="#contact">Start a campaign　↗</a></nav></header>
 
-<main id=home data-pages="home"><img id=hero src="assets/billboard.jpg" alt=""><div><small>Out-of-home advertising · Nigeria</small><h1>Drive<br>Engagement,<br><em>Everywhere.</em></h1><p>PowerAD International brings brands to the streets, buildings and journeys that shape everyday life in Nigeria.</p><a class=cta href="#platforms">Explore platforms　↗</a><button id=watch>▶　Watch reel · 18s</button></div><div class=bar><span id=label aria-live=polite>01　/　03　　 Roadside billboards</span><div><button aria-label="Previous photograph" onclick="slide(-1)">←</button> <button id=play aria-label="Play slides">▶</button> <button aria-label="Next photograph" onclick="slide(1)">→</button></div></div></main>
+<main id=home data-pages="home"><img id=hero src="assets/billboard.jpg" alt=""><div><small>Out-of-home advertising · Nigeria</small><h1>Drive<br>Engagement,<br><em>Everywhere.</em></h1><p>PowerAD International brings brands to the streets, buildings and journeys that shape everyday life in Nigeria.</p><a class=cta href="#platforms">Explore platforms　↗</a><button id=watch>▶　Watch reel · 20s</button></div><div class=bar><span id=label aria-live=polite>01　/　03　　 Roadside billboards</span><div><button aria-label="Previous photograph" onclick="slide(-1)">←</button> <button id=play aria-label="Play slides">▶</button> <button aria-label="Next photograph" onclick="slide(1)">→</button></div></div></main>
 <div class=sub data-pages="about"><small>PowerAD International</small><h1>Our agency</h1><p>Based in Abuja, we bring together outdoor media, design and technology to help brands reach people across Nigeria.</p></div>
 <section class=grid id=about data-pages="home about"><div><small>The agency</small><h2>Every location counts.</h2><p>We’re a Nigerian advertising agency based in Abuja. Our work starts with the people you want to reach and the places they pass through. From there, we shape the message, choose the format and bring the campaign to life.</p><p>Our outdoor network includes billboard sites in Abuja and Kaduna State, including a location in Maitama.</p><b>ARCON licensed　·　RC 1630099</b><p data-pages="home"><a class=jump href="#about">Meet the agency ↗</a></p></div><img src="assets/abuja.jpg" alt="Abuja city gateway and surrounding roads"></section>
 
@@ -44,7 +44,7 @@
 <script src="assets/gsap.min.js"></script>
 <script src="site.js"></script>
 
-<dialog aria-label="PowerAD agency reel"><div id=screen>
+<dialog id="floating" aria-label="PowerAD agency reel"><div class="grip"><button id="move" aria-label="Move reel using arrow keys" title="Drag or use arrow keys">⠿　PowerAD International</button><button id="exit" aria-label="Close reel">×</button></div><audio preload="none" src="assets/narration.mp3"></audio><div id=screen>
 
 <article><img src="assets/gateway.jpg" alt=""><small>Abuja • Nigeria</small><h2>Every journey<br>has an <em>audience.</em></h2></article>
 
@@ -55,7 +55,7 @@
 <article><img alt=""><small>Brand activations</small><h2>In the moments<br><em>we remember.</em></h2></article>
 
 <article><img id=brand alt="PowerAD International"><h2>Drive Engagement,<br><em>Everywhere.</em></h2></article>
-</div><div id=controls><button id=pause>Pause</button><button id=restart>Replay</button><button id=exit>Close ×</button></div></dialog>
+</div><div id=controls><button id=pause>Pause</button><button id=restart>Replay</button><button id=sound>Mute</button><button id=grow>Expand</button></div></dialog>
 
 <script src="reel.js"></script>
 </body></html>
