@@ -10,17 +10,22 @@ tl.fromTo(frame.querySelector('img'),{scale:motion&&i<frames.length-1?1.12:1},{s
 });
 
 const narration=$('#floating audio'), grip=$('#move'), pauseButton=$('#pause');
-let raf,drag;
+const sound=$('#sound'), reopen=$('#reopen');
+let drag,raf,autoTimer,silent=false;
+function label(){pauseButton.textContent=tl.progress()>=1?'Play again':(silent?tl.paused():narration.paused)?'Resume':'Pause'}
 function tick(){
  tl.time(narration.currentTime);
  if(!narration.paused)raf=requestAnimationFrame(tick)
 }
 function run(){
+ if(silent){tl.play();label();return}
  narration.play().catch(()=>{pauseButton.textContent='Play'})
 }
-narration.onplay=()=>{pauseButton.textContent='Pause';cancelAnimationFrame(raf);tick()};
-narration.onpause=()=>{cancelAnimationFrame(raf);pauseButton.textContent=narration.ended?'Play again':'Resume'};
-narration.onended=()=>{tl.progress(1);pauseButton.textContent='Play again'};
+function stop(){cancelAnimationFrame(raf);tl.pause();narration.pause();label()}
+tl.eventCallback('onComplete',label);
+narration.onplay=()=>{cancelAnimationFrame(raf);tick();label()};
+narration.onpause=()=>{cancelAnimationFrame(raf);label()};
+narration.onended=()=>{tl.progress(1);label()};
 function replay(){narration.currentTime=0;tl.time(0);run()}
 function place(x,y){
  modal.style.left=Math.max(6,Math.min(innerWidth-modal.offsetWidth-6,x))+'px';
@@ -39,14 +44,55 @@ grip.onkeydown=e=>{
  const delta={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];
  if(delta){e.preventDefault();place(modal.offsetLeft+delta[0],modal.offsetTop+delta[1])}
 };
-$('#watch').onclick=()=>{if(timer)play();modal.show();fit();replay()};
+function dock(){
+ modal.classList.remove('large');
+ $('#grow').textContent='Expand';
+ modal.style.cssText='';
+}
+function showPlayer(automatic){
+ clearTimeout(autoTimer);
+ stop();dock();reopen.hidden=true;
+ silent=automatic;
+ narration.muted=automatic;
+ sound.textContent=automatic?'Unmute':'Mute';
+ if(!modal.open){
+   // Avoid moving keyboard focus when the preview appears.
+   if(automatic)modal.setAttribute('open','');else modal.show();
+ }
+ if(automatic&&!motion){tl.time(1);label()}
+ else replay();
+}
+function openReel(){if(timer)play();showPlayer(false)}
+$('#watch').onclick=openReel;
+reopen.onclick=openReel;
 $('#restart').onclick=replay;
-pauseButton.onclick=()=>narration.ended?replay():narration.paused?run():narration.pause();
-$('#sound').onclick=()=>{narration.muted=!narration.muted;$('#sound').textContent=narration.muted?'Unmute':'Mute'};
-$('#grow').onclick=()=>{const big=modal.classList.toggle('large');$('#grow').textContent=big?'Shrink':'Expand';place(big?(innerWidth-modal.offsetWidth)/2:innerWidth-modal.offsetWidth-16,big?(innerHeight-modal.offsetHeight)/2:innerHeight-modal.offsetHeight-16)};
-function dismiss(){narration.pause();modal.close()}
+pauseButton.onclick=()=>{
+ if(tl.progress()>=1)replay();
+ else if(silent?tl.paused():narration.paused)run();
+ else stop()
+};
+sound.onclick=()=>{
+ if(silent){
+   silent=false;tl.pause();narration.muted=false;
+   narration.currentTime=tl.progress()>=1?0:tl.time();run()
+ }else narration.muted=!narration.muted;
+ sound.textContent=narration.muted?'Unmute':'Mute'
+};
+$('#grow').onclick=()=>{
+ if(modal.classList.contains('large'))return dock();
+ modal.classList.add('large');$('#grow').textContent='Shrink';
+ place((innerWidth-modal.offsetWidth)/2,(innerHeight-modal.offsetHeight)/2)
+};
+function dismiss(){
+ stop();modal.close();reopen.hidden=false;
+ try{sessionStorage.setItem('pil.reel.closed','yes')}catch{}
+}
 $('#exit').onclick=dismiss;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.open)dismiss()});
+let closedEarlier=false;
+try{closedEarlier=sessionStorage.getItem('pil.reel.closed')==='yes'}catch{}
+if(closedEarlier)reopen.hidden=false;
+else autoTimer=setTimeout(()=>showPlayer(true),1250);
 all('#work .list div').forEach((card,i)=>{
 const name=['Polaris Bank — VULTe','NSIA Insurance — Mobile AD','A. A. Rano — Prepared to Serve You','Nasarawa Investment Summit 2022'][i];
 let a=document.createElement('a');a.className='jump';a.textContent='Request project details ↗';a.href='mailto:hello@poweradinternational.com?subject='+encodeURIComponent('Project enquiry | '+name)+'&body='+encodeURIComponent('Hello PowerAD, could you share more about your work on '+name+', including the campaign formats and any public examples?');card.append(a)
