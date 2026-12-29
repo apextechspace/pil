@@ -32,7 +32,7 @@ function place(x,y){
  modal.style.top=Math.max(6,Math.min(innerHeight-modal.offsetHeight-6,y))+'px';
  modal.style.right=modal.style.bottom='auto'
 }
-function fit(){if(modal.open)place(modal.offsetLeft,modal.offsetTop)}
+function fit(){if(modal.open&&modal.style.left)place(modal.offsetLeft,modal.offsetTop)}
 window.addEventListener('resize',fit);
 grip.onpointerdown=e=>{
  grip.setPointerCapture(e.pointerId);
@@ -98,3 +98,15 @@ const name=['Polaris Bank — VULTe','NSIA Insurance — Mobile AD','A. A. Rano 
 let a=document.createElement('a');a.className='jump';a.textContent='Request project details ↗';a.href='mailto:hello@poweradinternational.com?subject='+encodeURIComponent('Project enquiry | '+name)+'&body='+encodeURIComponent('Hello PowerAD, could you share more about your work on '+name+', including the campaign formats and any public examples?');card.append(a)
 });
 if(motion){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){gsap.from(e.target,{y:25,opacity:0,duration:.55,delay:.055*(+e.target.dataset.order||0)});observer.unobserve(e.target)}}));all('#work .list div,#about img,#services img').forEach((el,i)=>{el.dataset.order=i%4;observer.observe(el)})}
+
+// Keep compact controls labelled as their playback state changes.
+function syncReelButtons(){
+ for(const button of all('#controls button')){
+  button.title=button.textContent;
+  button.setAttribute('aria-label',button.textContent);
+ }
+ pauseButton.toggleAttribute('data-play',pauseButton.textContent!=='Pause');
+ sound.toggleAttribute('data-muted',sound.textContent==='Unmute');
+}
+new MutationObserver(syncReelButtons).observe($('#controls'),{childList:true,subtree:true});
+syncReelButtons();
