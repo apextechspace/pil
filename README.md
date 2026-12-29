@@ -1,11 +1,10 @@
 # PowerAD International
 
-Corporate website with an AdVia PowerAD product showcase. Serve this folder as a static site, with no build command. For local development run `python3 -m http.server 8000` and open http://localhost:8000/.
+Run `node build.mjs` to generate the static site in dist. Vercel uses vercel.json to build it and serve clean URLs. Use `npx vercel dev` for local routing. The former hash links still resolve.
 
-- `index.html` contains the content and navigation.
-- `styles.css` controls responsive layouts and campaign imagery.
-- `site.js` handles hash navigation, format selection and the campaign brief.
-- `reel.js` runs the narrated floating agency reel.
-- `assets/` contains images, Montserrat (see OFL.txt) and GSAP 3.13.0 (https://gsap.com/standard-license/).
-
-The AdVia images are illustrative mockups. Enquiry actions prepare an email or copy a brief. No server stores submissions. Confirm contact details and image permissions before production launch.
+- index.html supplies agency content. site.js handles page changes, article data, gallery filters and enquiry drafts.
+- Update the domain in build.mjs before switching to the corporate domain. Keep its route list in sync with site.js.
+- Set the whatsapp constant in site.js to the verified business number with international digits only. The link stays hidden until configured.
+- The enquiry form prepares email drafts and copies briefs. There is no booking, payment or order backend.
+- Confirm social handles, service rates, community and privacy terms and second product scope before launch. Insights are draft editorial copy. Studio imagery and AdVia mockups are illustrative.
+- Assets include Montserrat (assets/OFL.txt) and GSAP 3.13.0 (https://gsap.com/standard-license/).
